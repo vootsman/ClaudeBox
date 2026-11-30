@@ -29,7 +29,7 @@ It builds a persistent Claude Code agent with a name, a markdown "brain", and ch
 
 Everything is yours alone: your own subscription, bots, backup repo, and VM. Nothing is shared with whoever gave you this link.
 
-Use the tested version: `v1.2` (see step 2). Stuck? See [docs/troubleshooting.md](docs/troubleshooting.md).
+Use the tested version: `v1.3` (see step 2). Stuck? See [docs/troubleshooting.md](docs/troubleshooting.md).
 
 ## What's in here
 
@@ -37,13 +37,16 @@ Use the tested version: `v1.2` (see step 2). Stuck? See [docs/troubleshooting.md
 setup.md                  The setup guide Claude Code follows (setup + restore)
 bootstrap.sh              Installs tmux, git, gh, Bun, Claude Code; enables always-on services
 scripts/init-agent.sh     Creates the brain, CLAUDE.md and agent.conf from templates
-scripts/install-services.sh  Installs the systemd service + hourly backup timer
+scripts/install-services.sh  Installs the systemd service + hourly backup timer (+ reminders, subagents)
+scripts/install-subagents.sh Adds the reviewer and untrusted-reader subagents (never overwrites)
+scripts/remind.py         Reminders sent to you on Telegram by a timer, even while the agent is busy
+scripts/patch-telegram-plugin.py  Lets the agent see which message you replied to on Telegram
 scripts/backup.sh         Commit and push ~/agent (run by the timer)
 scripts/setup-onedrive.sh Optional: two-way sync of one OneDrive folder
 scripts/onedrive-sync.sh  Runs that sync (every 15 minutes, by a timer)
-docs/                     Hyper-V VM guide, integrations, troubleshooting
+docs/                     Hyper-V VM guide, integrations, troubleshooting, release notes
 systemd/                  Service and timer templates
-templates/                Brain files and CLAUDE.md template
+templates/                Brain files, CLAUDE.md and subagent templates
 ```
 
 Once set up, `~/agent` also contains `agent.conf`, `CLAUDE.md`, and `brain/`, and that whole folder *is* your agent.
@@ -62,7 +65,7 @@ SSH in from Windows Terminal (`ssh YOURUSER@agent-vm.mshome.net` with Hyper-V's 
 
 ```bash
 sudo apt update && sudo apt install -y git
-git clone --branch v1.2 https://github.com/vootsman/ClaudeBox.git ~/agent
+git clone --branch v1.3 https://github.com/vootsman/ClaudeBox.git ~/agent
 bash ~/agent/bootstrap.sh
 source ~/.bashrc
 ```
@@ -126,7 +129,7 @@ Your agent's folder is backed up to your own private repo, not this one, so `git
 cd ~/agent
 git remote add claudebox https://github.com/vootsman/ClaudeBox.git   # first time only
 git fetch claudebox --tags
-git merge v1.2 -m "Update ClaudeBox"   # or the newest version tag
+git merge v1.3 -m "Update ClaudeBox"   # or the newest version tag
 bash ~/agent/bootstrap.sh && ~/agent/scripts/install-services.sh
 ```
 

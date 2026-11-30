@@ -7,3 +7,8 @@
 secrets/
 .obsidian/workspace*.json
 .DS_Store
+
+# Reminder store scratch files (reminders.json itself is backed up with the brain)
+brain/Reminders/*.lock
+brain/Reminders/*.tmp
+__pycache__/
