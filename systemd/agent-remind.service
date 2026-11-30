@@ -1,0 +1,6 @@
+[Unit]
+Description=Send @AGENT_NAME@'s due reminders to Telegram
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 @REPO@/scripts/remind.py send

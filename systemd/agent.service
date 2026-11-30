@@ -7,6 +7,8 @@ Wants=network-online.target
 Type=forking
 Environment=PATH=%h/.local/bin:%h/.bun/bin:/usr/local/bin:/usr/bin:/bin
 WorkingDirectory=@REPO@
+# Telegram quoted replies (scripts/patch-telegram-plugin.py); the leading "-" means a failure never blocks startup.
+ExecStartPre=-/usr/bin/python3 @REPO@/scripts/patch-telegram-plugin.py
 ExecStart=/usr/bin/tmux new-session -d -s @SESSION@ -c @REPO@ "claude --dangerously-skip-permissions --channels @CHANNELS@"
 ExecStop=/usr/bin/tmux kill-session -t @SESSION@
 Restart=always
